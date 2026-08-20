@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { API_BASE } from '$lib/config';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
 
@@ -13,7 +14,7 @@
     const token = localStorage.getItem('token');
     if (!token) { goto('/login'); return; }
     try {
-      const res = await fetch(`http://localhost:8080/api/businesses/${businessId}/products`, {
+      const res = await fetch(`${API_BASE}/api/businesses/${businessId}/products`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) products = await res.json();
@@ -22,7 +23,7 @@
 
   async function addProduct() {
     const token = localStorage.getItem('token');
-    const res = await fetch(`http://localhost:8080/api/businesses/${businessId}/products`, {
+    const res = await fetch(`${API_BASE}/api/businesses/${businessId}/products`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify(newProduct)
@@ -37,7 +38,7 @@
 
   async function deleteProduct(id: string) {
     const token = localStorage.getItem('token');
-    await fetch(`http://localhost:8080/api/businesses/${businessId}/products/${id}`, {
+    await fetch(`${API_BASE}/api/businesses/${businessId}/products/${id}`, {
       method: 'DELETE',
       headers: { 'Authorization': `Bearer ${token}` }
     });

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { API_BASE } from '$lib/config';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
 
@@ -12,7 +13,7 @@
 
   onMount(async () => {
     try {
-      const res = await fetch('http://localhost:8080/api/demo/business');
+      const res = await fetch(`${API_BASE}/api/demo/business`);
       if (res.ok) {
         business = await res.json();
       }

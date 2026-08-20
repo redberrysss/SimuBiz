@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { API_BASE } from '$lib/config';
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';
   import { goto } from '$app/navigation';
@@ -28,9 +29,9 @@
     try {
       const headers = { 'Authorization': `Bearer ${token}` };
       const [prodRes, expRes, empRes] = await Promise.all([
-        fetch(`http://localhost:8080/api/businesses/${businessId}/products`, { headers }),
-        fetch(`http://localhost:8080/api/businesses/${businessId}/expenses`, { headers }),
-        fetch(`http://localhost:8080/api/businesses/${businessId}/employees`, { headers })
+        fetch(`${API_BASE}/api/businesses/${businessId}/products`, { headers }),
+        fetch(`${API_BASE}/api/businesses/${businessId}/expenses`, { headers }),
+        fetch(`${API_BASE}/api/businesses/${businessId}/employees`, { headers })
       ]);
 
       if (prodRes.ok) products = await prodRes.json();
@@ -45,7 +46,7 @@
 
   async function addProduct() {
     const token = localStorage.getItem('token');
-    const res = await fetch(`http://localhost:8080/api/businesses/${businessId}/products`, {
+    const res = await fetch(`${API_BASE}/api/businesses/${businessId}/products`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify(newProduct)
@@ -60,7 +61,7 @@
 
   async function addExpense() {
     const token = localStorage.getItem('token');
-    const res = await fetch(`http://localhost:8080/api/businesses/${businessId}/expenses`, {
+    const res = await fetch(`${API_BASE}/api/businesses/${businessId}/expenses`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify(newExpense)
@@ -75,7 +76,7 @@
 
   async function addEmployee() {
     const token = localStorage.getItem('token');
-    const res = await fetch(`http://localhost:8080/api/businesses/${businessId}/employees`, {
+    const res = await fetch(`${API_BASE}/api/businesses/${businessId}/employees`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify(newEmployee)

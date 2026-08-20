@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { API_BASE } from '$lib/config';
   import { onMount } from 'svelte';
   import Chart from '$lib/components/Chart.svelte';
 
@@ -14,7 +15,7 @@
   onMount(async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await fetch(`http://localhost:8080/api/businesses/${businessId}/scenarios`, {
+      const res = await fetch(`${API_BASE}/api/businesses/${businessId}/scenarios`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) scenarios = await res.json();
@@ -35,7 +36,7 @@
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:8080/api/businesses/${businessId}/compare`, {
+      const res = await fetch(`${API_BASE}/api/businesses/${businessId}/compare`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ scenarioIds: selectedIds })

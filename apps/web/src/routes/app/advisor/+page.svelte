@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { API_BASE } from '$lib/config';
   let message = $state('');
   let messages = $state<any[]>([
     { role: 'assistant', content: 'Hello! I\'m your AI Business Advisor. I can help you understand your simulation results, identify risks, and suggest improvements. What would you like to know?' }
@@ -17,7 +18,7 @@
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:8080/api/ai/chat', {
+      const res = await fetch(`${API_BASE}/api/ai/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({

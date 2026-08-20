@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { API_BASE } from '$lib/config';
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
   import Chart from '$lib/components/Chart.svelte';
@@ -67,7 +68,7 @@
       const token = localStorage.getItem('token');
       const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` };
 
-      const createRes = await fetch(`http://localhost:8080/api/businesses/${businessId}/scenarios`, {
+      const createRes = await fetch(`${API_BASE}/api/businesses/${businessId}/scenarios`, {
         method: 'POST', headers,
         body: JSON.stringify({ name: scenarioName || `${scenarioType} Scenario`, type: scenarioType, parameters: getParameters() })
       });
@@ -75,7 +76,7 @@
       if (!createRes.ok) throw new Error('Failed to create scenario');
       const scenario = await createRes.json();
 
-      const simRes = await fetch(`http://localhost:8080/api/businesses/${businessId}/scenarios/${scenario.id}/simulate`, {
+      const simRes = await fetch(`${API_BASE}/api/businesses/${businessId}/scenarios/${scenario.id}/simulate`, {
         method: 'POST', headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -86,7 +87,7 @@
       buildProfitChart(result);
 
       // Fetch sensitivity data
-      const sensRes = await fetch(`http://localhost:8080/api/businesses/${businessId}/sensitivity`, {
+      const sensRes = await fetch(`${API_BASE}/api/businesses/${businessId}/sensitivity`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (sensRes.ok) {
@@ -95,7 +96,7 @@
       }
 
       // Run Monte Carlo
-      const mcRes = await fetch(`http://localhost:8080/api/businesses/${businessId}/montecarlo`, {
+      const mcRes = await fetch(`${API_BASE}/api/businesses/${businessId}/montecarlo`, {
         method: 'POST', headers, body: JSON.stringify({})
       });
       if (mcRes.ok) {

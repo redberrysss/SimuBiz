@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { API_BASE } from '$lib/config';
   import { goto } from '$app/navigation';
   import { browser } from '$app/environment';
 
@@ -47,7 +48,7 @@
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:8080/api/businesses', {
+      const res = await fetch(`${API_BASE}/api/businesses`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

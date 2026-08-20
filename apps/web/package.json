@@ -31,6 +31,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@sveltejs/adapter-vercel": "^6.3.4",
     "echarts": "^5.5.0",
     "maplibre-gl": "^4.0.0"
   }

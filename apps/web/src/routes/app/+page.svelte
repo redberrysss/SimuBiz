@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { API_BASE } from '$lib/config';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import Chart from '$lib/components/Chart.svelte';
@@ -18,8 +19,8 @@
     try {
       const headers = { 'Authorization': `Bearer ${token}` };
       const [bizRes, healthRes] = await Promise.all([
-        fetch('http://localhost:8080/api/demo/business'),
-        fetch(`http://localhost:8080/api/businesses/${businessId}/health`, { headers })
+        fetch(`${API_BASE}/api/demo/business`),
+        fetch(`${API_BASE}/api/businesses/${businessId}/health`, { headers })
       ]);
 
       if (bizRes.ok) business = await bizRes.json();
