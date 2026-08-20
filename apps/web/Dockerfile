@@ -11,9 +11,9 @@ RUN npm run build
 FROM node:20-alpine
 
 WORKDIR /app
-COPY --from=builder /app/build ./build
+COPY --from=builder /app/.svelte-kit/output ./.svelte-kit/output
 COPY --from=builder /app/package*.json ./
 COPY --from=builder /app/node_modules ./node_modules
 
-EXPOSE 5173
-CMD ["npm", "run", "preview"]
+EXPOSE 4173
+CMD ["npm", "run", "preview", "--", "--port", "4173"]
